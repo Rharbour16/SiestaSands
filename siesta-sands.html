@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siesta Sands on the Beach — Beachfront Vacation Condos, Siesta Key FL</title>
+<meta name="description" content="Beachfront vacation condos directly on the Gulf of Mexico at Siesta Key, Florida. Sugar-white sand, stunning sunsets, and unforgettable getaways.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sand: #F5F0E8;
+  --sand-light: #FBF8F3;
+  --ocean-deep: #0B6E99;
+  --ocean-mid: #1A9BC7;
+  --ocean-light: #7DD3E8;
+  --teal: #2AA5A0;
+  --sunset-gold: #E8A83E;
+  --sunset-warm: #D4783A;
+  --driftwood: #8B7355;
+  --charcoal: #2C2C2C;
+  --white: #FFFFFF;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--sand-light);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav.scrolled {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 20px rgba(11, 110, 153, 0.08);
+  padding: 0.6rem 2rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--white);
+  transition: color 0.3s;
+}
+
+.nav.scrolled .nav-logo { color: var(--ocean-deep); }
+
+.nav-logo svg { width: 40px; height: 40px; }
+.nav.scrolled .nav-logo svg { width: 32px; height: 32px; }
+
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.nav.scrolled .nav-links a { color: var(--charcoal); }
+
+.nav-links a:hover { color: var(--sunset-gold); }
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--sunset-gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  padding: 0.6rem 1.5rem !important;
+  background: var(--sunset-gold) !important;
+  color: var(--white) !important;
+  border-radius: 100px;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  transition: all 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--sunset-warm) !important; transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  margin: 6px 0;
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+
+.nav.scrolled .mobile-toggle span { background: var(--charcoal); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 110, 153, 0.15) 0%,
+    rgba(0, 0, 0, 0.35) 60%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 2rem;
+  animation: heroFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: heroFadeUp 1.2s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.hero-badge svg { width: 16px; height: 16px; }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--sunset-gold);
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: heroFadeUp 1.2s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: heroFadeUp 1.2s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: var(--sunset-gold);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background: var(--sunset-warm); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232, 168, 62, 0.3); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: transparent;
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 100px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: bounce 2.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== SECTION SHARED ===== */
+section { padding: 6rem 2rem; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean-deep);
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--sunset-gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #666;
+  max-width: 560px;
+  font-weight: 300;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  background: var(--white);
+}
+
+.about-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-images {
+  position: relative;
+  height: 500px;
+}
+
+.about-img-main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75%;
+  height: 85%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+.about-img-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-img-accent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 55%;
+  height: 55%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 6px solid var(--white);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.about-img-accent img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-text .section-desc {
+  margin-bottom: 2rem;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.about-feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--ocean-light), var(--teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-feature-icon svg { width: 20px; height: 20px; color: var(--white); }
+
+.about-feature h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.about-feature p {
+  font-size: 0.78rem;
+  color: #888;
+  line-height: 1.4;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  background: var(--sand-light);
+}
+
+.gallery-header {
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.gallery-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 1rem;
+}
+
+.gallery-item {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover img { transform: scale(1.05); }
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.3));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover::after { opacity: 1; }
+
+.gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 2; }
+.gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; }
+.gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 2; }
+.gallery-item:nth-child(4) { grid-column: 1 / 5; grid-row: 2 / 3; }
+.gallery-item:nth-child(5) { grid-column: 5 / 9; grid-row: 2 / 3; }
+.gallery-item:nth-child(6) { grid-column: 9 / 13; grid-row: 2 / 3; }
+
+/* ===== EXPERIENCE ===== */
+.experience {
+  background: var(--white);
+}
+
+.experience-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.experience-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.experience-header .section-desc { margin: 0 auto; }
+
+.experience-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.exp-card {
+  padding: 2.5rem;
+  border-radius: 20px;
+  background: var(--sand-light);
+  border: 1px solid rgba(139, 115, 85, 0.08);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ocean-deep), var(--teal), var(--sunset-gold));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+  transform-origin: left;
+}
+
+.exp-card:hover::before { transform: scaleX(1); }
+.exp-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(11, 110, 153, 0.08); }
+
+.exp-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+}
+
+.exp-card:nth-child(1) .exp-card-icon { background: linear-gradient(135deg, #E8F4FD, #D0ECFA); }
+.exp-card:nth-child(2) .exp-card-icon { background: linear-gradient(135deg, #FFF3E0, #FFECD2); }
+.exp-card:nth-child(3) .exp-card-icon { background: linear-gradient(135deg, #E0F7F5, #C8F0ED); }
+
+.exp-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.exp-card p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #666;
+}
+
+/* ===== TESTIMONIAL ===== */
+.testimonial-section {
+  background: linear-gradient(135deg, var(--ocean-deep), #0D5F82);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(ellipse, rgba(42, 165, 160, 0.15), transparent);
+}
+
+.testimonial-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.testimonial-quote::before {
+  content: '"';
+  display: block;
+  font-size: 4rem;
+  color: var(--sunset-gold);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  font-style: normal;
+}
+
+.testimonial-author {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.testimonial-stars {
+  color: var(--sunset-gold);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.2rem;
+}
+
+/* ===== LOCATION ===== */
+.location {
+  background: var(--sand-light);
+}
+
+.location-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.location-map {
+  border-radius: 20px;
+  overflow: hidden;
+  height: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+.location-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.location-info .section-desc { margin-bottom: 2rem; }
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.loc-detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loc-detail-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.loc-detail-icon svg { width: 20px; height: 20px; color: var(--ocean-deep); }
+
+.loc-detail-text h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+
+.loc-detail-text p {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.loc-detail-text a {
+  color: var(--ocean-deep);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.loc-detail-text a:hover { color: var(--sunset-gold); }
+
+/* ===== CTA ===== */
+.cta-section {
+  padding: 8rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.cta-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--white);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.cta-content p {
+  color: rgba(255,255,255,0.8);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--charcoal);
+  padding: 4rem 2rem 2rem;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand .nav-logo {
+  color: var(--white);
+  margin-bottom: 1rem;
+  display: inline-flex;
+}
+
+.footer-brand p {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+.footer-col h4 {
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.88rem;
+  margin-bottom: 0.65rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--sunset-gold); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  color: rgba(255,255,255,0.35);
+  font-size: 0.78rem;
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 110, 153, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover { color: var(--sunset-gold); }
+
+.mobile-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* ===== ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .about-grid, .location-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-images { height: 380px; }
+  .experience-cards { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-rows: 200px 200px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .mobile-menu { display: flex; }
+  .nav { padding: 1rem 1.25rem; }
+  section { padding: 4rem 1.25rem; }
+  .hero { min-height: 600px; }
+  .experience-cards { grid-template-columns: 1fr; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 180px);
+  }
+  .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; }
+  .gallery-item:nth-child(2) { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .gallery-item:nth-child(3) { grid-column: 2 / 3; grid-row: 2 / 3; }
+  .gallery-item:nth-child(4) { grid-column: 1 / 2; grid-row: 3 / 4; }
+  .gallery-item:nth-child(5) { grid-column: 2 / 3; grid-row: 3 / 4; }
+  .gallery-item:nth-child(6) { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .about-features { grid-template-columns: 1fr; }
+  .gallery-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-btns { flex-direction: column; align-items: center; }
+  .hero-btns .btn-primary, .hero-btns .btn-outline { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="18" r="12" fill="var(--sunset-gold)"/>
+      <path d="M18 16 L24 6 L24 16" fill="var(--sunset-warm)" opacity="0.8"/>
+      <path d="M24 16 L30 6 L24 6" fill="var(--sunset-warm)" opacity="0.6"/>
+      <path d="M8 30 Q16 26 24 30 Q32 34 40 30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M8 36 Q16 32 24 36 Q32 40 40 36" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M8 42 Q16 38 24 42 Q32 46 40 42" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+    <span class="nav-logo-text">Siesta Sands</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="https://www.siestasands.com/availability___reservations" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="#location" onclick="toggleMenu()">Location</a>
+  <a href="https://www.siestasands.com/availability___reservations" onclick="toggleMenu()">Book Now</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://www.siestasands.com/zirw/1564150074829/i/u/2008334/i/SiestaSands2019_065.jpg" alt="Siesta Sands beachfront property on white sand">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Siesta Beach — Ranked #1 in the USA
+    </div>
+    <h1>Your Beachfront <em>Paradise</em> on Siesta Key</h1>
+    <p class="hero-sub">Wake up to sugar-white sand and Gulf of Mexico views. 15 beachfront condos directly on America's most celebrated beach.</p>
+    <div class="hero-btns">
+      <a href="https://www.siestasands.com/availability___reservations" class="btn-primary">
+        Check Availability
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#gallery" class="btn-outline">
+        Explore the Property
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-images reveal">
+      <div class="about-img-main">
+        <img src="https://www.siestasands.com/zirw/1564149818099/i/u/2008334/i/SiestaSands2019_006.jpg" alt="Siesta Sands entrance with green awnings and white gate">
+      </div>
+      <div class="about-img-accent">
+        <img src="https://www.siestasands.com/i/u/2008334/i/12687_BEACH_CHAIRS_ezr.JPG" alt="Beach chairs and umbrella on sugar white sand">
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-label">Welcome</span>
+      <h2 class="section-title">A Place You'll Yearn to Return To</h2>
+      <p class="section-desc">Join us for a tranquil walk on miles of sugar-white sand beach, or relax on our spacious Gulf-side deck with a good book. Watch dolphins feeding just offshore, pelicans diving for tidbits, and schooners gliding past on the horizon.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+          </div>
+          <div>
+            <h4>Direct Beachfront</h4>
+            <p>Steps from the Gulf</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Full Gulf Views</h4>
+            <p>Every unit faces the water</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div>
+            <h4>Flexible Rates</h4>
+            <p>Daily, weekly, or monthly</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <div>
+            <h4>15 Condos</h4>
+            <p>Fully equipped units</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <span class="section-label">Gallery</span>
+      <h2 class="section-title">Discover Siesta Sands</h2>
+    </div>
+    <a href="https://www.siestasands.com/gallery___aerial" class="btn-primary" style="font-size: 0.85rem; padding: 0.75rem 1.5rem;">
+      View All Photos
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://www.siestasands.com/zirw/1564150074829/i/u/2008334/i/SiestaSands2019_065.jpg" alt="Siesta Sands beachfront view from the water" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.siestasands.com/zirw/1564149818099/i/u/2008334/i/SiestaSands2019_006.jpg" alt="Siesta Sands front entrance" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.siestasands.com/i/u/2008334/i/12687_BEACH_CHAIRS_ezr.JPG" alt="Beach chairs on white sand" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.siestasands.com/zirw/1564150349776/i/u/2008334/i/img_0094.jpg" alt="Sunset on Siesta Key beach" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.siestasands.com/zirw/1564150463582/i/u/2008334/i/12947_beach_party_ezr.jpg" alt="Guests enjoying Siesta Key beach" loading="lazy">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.siestasands.com/zirw/4/i/u/2008334/i/pdir/585/i/1-front-2.jpg?ab=13" alt="Aerial view of Siesta Sands property" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="experience" id="experience">
+  <div class="experience-container">
+    <div class="experience-header reveal">
+      <span class="section-label">The Experience</span>
+      <h2 class="section-title">Why Guests Come Back Year After Year</h2>
+      <p class="section-desc">Siesta Key's #1 ranked beach, charming village life, and endless Gulf Coast adventures await you.</p>
+    </div>
+    <div class="experience-cards">
+      <div class="exp-card reveal">
+        <div class="exp-card-icon">🏖️</div>
+        <h3>Sugar-White Sand</h3>
+        <p>Siesta Beach's quartz crystal sand stays cool underfoot even on the hottest days. Walk miles of pristine, powder-soft shoreline ranked the best in America.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-card-icon">🌅</div>
+        <h3>Gulf Coast Sunsets</h3>
+        <p>Every evening brings a masterpiece. Watch from our Gulf-side deck as the sky transforms into ribbons of gold, amber, and violet over the water.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-card-icon">🐬</div>
+        <h3>Wildlife & Nature</h3>
+        <p>Dolphins feed just offshore, pelicans dive for fish, and sea birds patrol the waves. Nature puts on a show right from your beachfront seat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section class="testimonial-section">
+  <div class="testimonial-container reveal">
+    <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+    <p class="testimonial-quote">A vacation paradise you'll yearn to return to, time after time. The sugar-white sand, the turquoise water, and the warmth of Siesta Sands make every visit unforgettable.</p>
+    <p class="testimonial-author">— From the Siesta Sands Guest Book</p>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="location" id="location">
+  <div class="location-grid">
+    <div class="location-map reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3542.8!2d-82.546!3d27.267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDE2JzAxLjAiTiA4MsKwMzInNDUuNiJX!5e0!3m2!1sen!2sus!4v1" allowfullscreen="" loading="lazy" title="Siesta Sands location"></iframe>
+    </div>
+    <div class="location-info reveal">
+      <span class="section-label">Visit Us</span>
+      <h2 class="section-title">Find Your Way to Paradise</h2>
+      <p class="section-desc">Located directly on Siesta Key's famous beach, just minutes from Siesta Village's shops, restaurants, and nightlife.</p>
+      <div class="location-details">
+        <div class="loc-detail">
+          <div class="loc-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="loc-detail-text">
+            <h4>Address</h4>
+            <p>118 Beach Road, Sarasota, FL 34242</p>
+          </div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="loc-detail-text">
+            <h4>Phone</h4>
+            <p><a href="tel:941-349-1929">941-349-1929</a></p>
+          </div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+          </div>
+          <div class="loc-detail-text">
+            <h4>Email</h4>
+            <p><a href="mailto:SiestaSands@Verizon.net">SiestaSands@Verizon.net</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <img src="https://www.siestasands.com/zirw/1564150349776/i/u/2008334/i/img_0094.jpg" alt="Siesta Key sunset">
+  </div>
+  <div class="cta-content reveal">
+    <h2>Ready for Your Dream Vacation?</h2>
+    <p>15 beachfront condos await on Siesta Key's world-famous sugar-white sand. Rent by day, week, or month — with flexible periods and seasonal rates.</p>
+    <a href="https://www.siestasands.com/availability___reservations" class="btn-primary" style="font-size: 1.05rem; padding: 1.1rem 2.5rem;">
+      Check Availability & Reserve
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+          <circle cx="24" cy="18" r="12" fill="var(--sunset-gold)"/>
+          <path d="M18 16 L24 6 L24 16" fill="var(--sunset-warm)" opacity="0.8"/>
+          <path d="M24 16 L30 6 L24 6" fill="var(--sunset-warm)" opacity="0.6"/>
+          <path d="M8 30 Q16 26 24 30 Q32 34 40 30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M8 36 Q16 32 24 36 Q32 40 40 36" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-logo-text">Siesta Sands</span>
+      </a>
+      <p>Beachfront vacation condos directly on the Gulf of Mexico, Siesta Key, Florida. A paradise you'll return to again and again.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Property</h4>
+      <a href="https://www.siestasands.com/condo_interiors">Condo Interiors</a>
+      <a href="https://www.siestasands.com/floor_plan">Floor Plan</a>
+      <a href="https://www.siestasands.com/accommodations">Accommodations</a>
+      <a href="https://www.siestasands.com/rates___terms">Rates & Terms</a>
+      <a href="https://www.siestasands.com/accessibility-needs---lackings">Accessibility</a>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="https://www.siestasands.com/gallery___aerial">Aerial Gallery</a>
+      <a href="https://www.siestasands.com/gallery___exterior">Exterior Gallery</a>
+      <a href="https://www.siestasands.com/beach___sand">Beach & Sand</a>
+      <a href="https://www.siestasands.com/local_attractions">Local Attractions</a>
+      <a href="https://www.siestasands.com/siesta_village___eateries">Village & Eateries</a>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="https://www.siestasands.com/office___hours">Office & Hours</a>
+      <a href="https://www.siestasands.com/map___directions">Directions</a>
+      <a href="https://www.siestasands.com/contact_us">Contact Us</a>
+      <a href="https://www.siestasands.com/inc/gbook">Guest Book</a>
+      <a href="https://www.siestasands.com/owner_portal">Owner Portal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Siesta Sands on the Beach. All rights reserved.</p>
+    <p>118 Beach Road, Sarasota, FL 34242 &middot; 941-349-1929</p>
+  </div>
+</footer>
+
+<script>
+// Scroll nav effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
